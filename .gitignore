@@ -43,12 +43,13 @@ ENV/
 *.pt
 *.ckpt
 
-# Data
-data/
-datasets/
+# Data (only root-level data directories, not nutrilens/data)
+/data/
+/datasets/
 *.csv
 *.json
 !nutrilens/configs/*.json
+!nutrilens/configs/*.yaml
 
 # Checkpoints and Logs
 checkpoints/
