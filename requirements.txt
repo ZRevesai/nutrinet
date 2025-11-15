@@ -1,0 +1,39 @@
+# NutriLens: Interpretable Nutrition Assessment System
+# Core Dependencies
+
+# Deep Learning
+torch>=2.0.0
+torchvision>=0.15.0
+transformers>=4.30.0
+timm>=0.9.0
+
+# Data Processing
+numpy>=1.24.0
+pandas>=2.0.0
+pillow>=9.5.0
+opencv-python>=4.7.0
+albumentations>=1.3.0
+
+# Interpretability
+shap>=0.42.0
+captum>=0.6.0
+
+# Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+plotly>=5.14.0
+
+# Metrics and Evaluation
+scikit-learn>=1.3.0
+scipy>=1.10.0
+
+# Utilities
+pyyaml>=6.0
+tqdm>=4.65.0
+tensorboard>=2.13.0
+wandb>=0.15.0
+
+# Optional: For deployment
+onnx>=1.14.0
+onnxruntime>=1.15.0
+flask>=2.3.0

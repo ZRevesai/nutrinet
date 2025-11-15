@@ -1,0 +1,164 @@
+# NutriLens Configuration File
+
+# Model Architecture
+model:
+  name: "NutriLens"
+  input_resolution: [224, 224, 3]
+
+  # Multi-modal feature dimensions
+  image_features: 2048
+  text_features: 512
+  demographic_features: 320
+  fused_features: 832
+
+  # Encoder configuration
+  encoder:
+    num_layers: 5
+    base_channels: 32
+    channel_progression: [32, 64, 128, 256, 512]
+    kernel_size: 3
+    stride: 1
+    pooling_size: 2
+    pooling_stride: 2
+
+  # Decoder configuration
+  decoder:
+    num_layers: 5
+    channel_progression: [512, 256, 128, 64, 32]
+    kernel_size: 4
+    stride: 2
+    upsample_mode: "transpose"
+
+  # Attention mechanisms
+  attention:
+    channel_reduction_ratio: 4
+    spatial_kernel_size: 7
+    use_channel_attention: true
+    use_spatial_attention: true
+    use_cross_modal_attention: true
+
+  # Pretrained backbones
+  backbones:
+    image_encoder: "resnet50"
+    text_encoder: "bert-base-uncased"
+    pretrained: true
+
+# Training Configuration
+training:
+  batch_size: 32
+  num_epochs: 150
+  learning_rate: 0.001
+  weight_decay: 0.001
+
+  # Optimizer
+  optimizer:
+    type: "adam"
+    beta1: 0.9
+    beta2: 0.999
+
+  # Learning rate schedule
+  scheduler:
+    type: "exponential"
+    decay_factor: 0.1
+    decay_epochs: 30
+
+  # Early stopping
+  early_stopping:
+    patience: 20
+    min_delta: 0.0001
+
+  # Loss weights (α, β, γ from paper)
+  loss_weights:
+    nutrient: 0.4
+    deficiency: 0.3
+    interpretability: 0.3
+
+  # Regularization
+  regularization:
+    sparsity_lambda: 0.1
+    consistency_lambda: 0.3
+
+# Data Configuration
+data:
+  # Dataset paths (to be configured by user)
+  food101_path: "data/food-101"
+  nutrition5k_path: "data/nutrition5k"
+  gnd_path: "data/global-nutrition-dataset"
+
+  # Data splits
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+
+  # Preprocessing
+  normalization:
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+
+  # Data augmentation
+  augmentation:
+    horizontal_flip_prob: 0.5
+    rotation_range: 15
+    brightness_range: 0.2
+    gaussian_blur_sigma: [0.0, 2.0]
+    text_augmentation_prob: 0.5
+    demographic_noise_std: 0.05
+
+# Interpretability Configuration
+interpretability:
+  enable: true
+  shap_background_samples: 100
+  importance_score_alpha: 0.5
+
+  # Explanation generation
+  explanation_decoder:
+    hidden_size: 256
+    num_layers: 2
+    vocab_size: 10000
+
+  # Visualization
+  visualization:
+    colormap: "jet"
+    overlay_alpha: 0.4
+    save_attention_maps: true
+
+# Evaluation Configuration
+evaluation:
+  metrics:
+    - "mae"
+    - "r2"
+    - "f1"
+    - "usda_alignment"
+
+  # USDA Food Data Central reference standards
+  usda_reference_path: "data/usda_reference.json"
+
+  # Inference
+  inference:
+    device: "cuda"
+    batch_size: 1
+    timeout_ms: 20
+
+# Hardware Configuration
+hardware:
+  device: "cuda"  # or "cpu"
+  num_workers: 4
+  pin_memory: true
+  mixed_precision: true
+
+# Logging and Checkpointing
+logging:
+  log_dir: "experiments/logs"
+  checkpoint_dir: "checkpoints"
+  save_frequency: 5
+  log_frequency: 10
+  use_tensorboard: true
+  use_wandb: false
+
+# Output Configuration
+output:
+  results_dir: "results"
+  figures_dir: "results/figures"
+  metrics_dir: "results/metrics"
+  save_predictions: true
+  save_visualizations: true
